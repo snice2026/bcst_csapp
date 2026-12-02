@@ -1,0 +1,191 @@
+{
+    "isa":
+    {
+
+    },
+    "link":
+    {
+        "build": [
+            [
+                "D:/Tool/cygwin/bin/gcc.exe", 
+                "-Wall", "-g", "-O0", "-Werror", "-std=gnu99", "-Wno-unused-function",
+                "-I", "./src",
+                "-shared", "-fPIC",
+                "./src/common/convert.c",
+                "./src/algorithm/array.c",
+                "./src/algorithm/hashtable.c",
+                "./src/algorithm/linkedlist.c",
+                "./src/linker/parseElf.c",
+                "./src/linker/staticlink.c",
+                "-o", "./bin/staticLinker.so"
+            ],
+            [
+                "D:/Tool/cygwin/bin/gcc.exe", 
+                "-Wall", "-g", "-O0", "-Werror", "-std=gnu99", "-Wno-unused-function",
+                "-I", "./src",
+                "./src/common/convert.c",
+                "./src/algorithm/array.c",
+                "./src/algorithm/hashtable.c",
+                "./src/algorithm/linkedlist.c",
+                "./src/linker/linker.c", 
+                "-ldl", "-o", "./bin/link"
+            ]
+        ],
+        "test": ["./bin/link", "main", "sum", "-o", "output"],
+        "debug": ["/usr/bin/gdb", "--args ./bin/link main sum -o output"]
+    },
+    "mesi":
+    {
+        "build":
+        [            
+            "D:/Tool/cygwin/bin/gcc.exe",
+            "-Wall",  "-g", "-O0", "-Werror", "-std=gnu99", "-Wno-unused-but-set-variable",
+            "-I", "./src",
+            "-DDEBUG",
+            "./src/mains/mesi.c",
+            "-o", "./bin/mesi"
+        ],
+        "test":
+        [
+            "./bin/mesi.exe"
+        ]
+    },
+    "false_sharing":
+    {
+        "build": [
+            "D:/Tool/cygwin/bin/gcc.exe", 
+            "-Wall", "-Wextra", "-g", "-O0", "-Werror", "-std=gnu99", "-Wno-unused-but-set-variable", "-Wno-unused-variable",
+            "-I", "./src",           
+            "./src/mains/false_sharing.c",
+            "-pthread",
+            "-o", "./bin/false_sharing"
+        ],
+        "test": ["./bin/false_sharing"]
+    },
+    "rbt":
+    {
+        "build": [
+            "/usr/bin/gcc-7", 
+            "-Wall", "-g", "-O0", "-Werror", "-std=gnu99", "-Wno-unused-but-set-variable", "-Wno-unused-variable", "-Wno-unused-function",
+            "-I", "./src",
+            "-DDEBUG_REDBLACK",
+            "./src/common/convert.c",
+            "./src/algorithm/bst.c",
+            "./src/algorithm/rbt.c",
+            "./src/tests/test_rbt.c",
+            "-o", "./bin/rbt"
+        ],
+        "test": ["./bin/rbt"],
+        "debug": ["/usr/bin/gdb", "./bin/rbt"]
+    },
+    "trie":
+    {
+        "build": [
+            "/usr/bin/gcc-7", 
+            "-Wall", "-g", "-O0", "-Werror", "-std=gnu99", "-Wno-unused-but-set-variable", "-Wno-unused-variable", "-Wno-unused-function",
+            "-I", "./src",
+            "-DDEBUG_TRIE",
+            "./src/algorithm/trie.c", "./src/algorithm/hashtable.c",
+            "./src/tests/test_trie.c",
+            "-o", "./bin/trie"
+        ],
+        "test": ["./bin/trie"],
+        "debug": ["/usr/bin/gdb", "./bin/trie"]
+    },
+    "rbt":
+    {
+        "build": [
+            "/usr/bin/gcc-7", 
+            "-Wall", "-g", "-O0", "-Werror", "-std=gnu99", "-Wno-unused-but-set-variable", "-Wno-unused-variable", "-Wno-unused-function",
+            "-I", "./src",
+            "-DDEBUG_REDBLACK",
+            "./src/common/convert.c",
+            "./src/algorithm/bst.c",
+            "./src/algorithm/rbt.c",
+            "./src/tests/test_rbt.c",
+            "-o", "./bin/rbt"
+        ],
+        "test": ["./bin/rbt"],
+        "debug": ["/usr/bin/gdb", "./bin/rbt"]
+    },
+    "trie":
+    {
+        "build": [
+            "/usr/bin/gcc-7", 
+            "-Wall", "-g", "-O0", "-Werror", "-std=gnu99", "-Wno-unused-but-set-variable", "-Wno-unused-variable", "-Wno-unused-function",
+            "-I", "./src",
+            "-DDEBUG_TRIE",
+            "./src/algorithm/trie.c", "./src/algorithm/hashtable.c",
+            "./src/tests/test_trie.c",
+            "-o", "./bin/trie"
+        ],
+        "test": ["./bin/trie"],
+        "debug": ["/usr/bin/gdb", "./bin/trie"]
+    },
+    "bst":
+    {
+        "build": [
+            "/usr/bin/gcc-7", 
+            "-Wall", "-g", "-O0", "-Werror", "-std=gnu99", "-Wno-unused-but-set-variable", "-Wno-unused-variable", "-Wno-unused-function",
+            "-I", "./src",
+            "-DDEBUG_BST",
+            "./src/algorithm/bst.c",
+            "./src/common/convert.c",
+            "./src/tests/test_bst.c",
+            "-o", "./bin/bst"
+        ],
+        "test": ["./bin/bst"],
+        "debug": ["/usr/bin/gdb", "./bin/bst"]
+    },
+    "malloc":
+    {
+        "build": [
+            "/usr/bin/gcc-7", 
+            "-Wall", "-g", "-O0", "-Werror", "-std=gnu99", "-Wno-unused-but-set-variable", "-Wno-unused-variable", "-Wno-unused-function",
+            "-I", "./src",
+            "-DDEBUG_MALLOC",
+            "-DREDBLACK_TREE",
+            "./src/common/convert.c",
+            "./src/algorithm/linkedlist.c",
+            "./src/algorithm/bst.c",
+            "./src/algorithm/rbt.c",
+            "./src/malloc/block.c", 
+            "./src/malloc/small_list.c", 
+            "./src/malloc/implicit_list.c", 
+            "./src/malloc/explicit_list.c", 
+            "./src/malloc/segregated_list.c", 
+            "./src/malloc/redblack_tree.c",
+            "./src/malloc/mem_alloc.c",
+            "./src/tests/test_malloc.c",
+            "-o", "./bin/malloc"
+        ],
+        "test": ["./bin/malloc"],
+        "debug": ["/usr/bin/gdb", "./bin/malloc"]
+    },
+    "convert":
+    {
+        "build": [
+            "/usr/bin/gcc-7", 
+            "-Wall", "-g", "-O0", "-Werror", "-std=gnu99", "-Wno-unused-but-set-variable", "-Wno-unused-variable", "-Wno-unused-function",
+            "-I", "./src",
+            "-DDEBUG_BST",
+            "-DDEBUG_STRING2UINT",
+            "./src/common/convert.c",
+            "./src/tests/test_convert.c",
+            "-o", "./bin/convert"
+        ],
+        "test": ["./bin/convert"]
+    },
+    "shell":
+    {
+        "build": [
+            "/usr/bin/gcc-7", 
+            "-Wall", "-g", "-O0", "-Werror", "-std=c11", "-Wno-unused-but-set-variable", "-Wno-unused-variable", "-Wno-unused-function",
+            "-I", "./src",
+            "./src/mains/shell.c",
+            "-o", "./bin/shl"
+        ],
+        "test": ["/bin/echo", "Run ./bin/shl to handle the keyboard signals correctly"],
+        "debug": ["/bin/echo", "Run the shell with '--test' and get it's PID. \nUse 'sudo gdb attach <PID>' to debug."]
+    }
+}

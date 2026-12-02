@@ -1,0 +1,3 @@
+csapp project
+
+This repository is bcst_csapp project. bcst_csapp  contains the source code that is just used for self-learning. I learn csapp from the book of "Computer Systems: A Programmer's Perspective" and  reference the code written by yaaangmin and look videos published on the bilibili by yaaangmin. The source code is pubished on github snice2026. Any repository under bcst_csapp  project is exclusively owned by snice2026 and shall not be used for commercial and profiting purposes without snice2026's permission
